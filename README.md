@@ -17,6 +17,10 @@
 
 </div>
 
+> 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+>
+> This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information on that site.
+
 > **Status — v1.0 released.** All five v1.0 packages (A–E) are delivered. The panel ships **four views** — Group Chat, Live Studio, Task Board and War Report — plus inline review, file preview / Git Diff drawer, a perspective-layered pending-review stack, visual control forms, timeout reminders, an away summary, group-chat deletion, and pull-as-join / pull-as-fork. Backend: 12 `devteam_*` tools and 18 panel routes; **85/85** backend self-checks and **40/40** unauthenticated HTTP smoke probes pass on the running host (2026-12-30). See the [v1.0 capability map](#v10-capability-map).
 
 ## What is it?
@@ -115,6 +119,9 @@ These are known boundaries of the v1.0 code — not features waiting to be deliv
 ```sh
 # Replace "desktop" with the DSH profile you want to install into
 dsh plugin --profile desktop add github:dunkplus/dsh-group-chat
+
+# DSH Web profile
+dsh plugin --profile web add github:dunkplus/dsh-group-chat
 ```
 
 The `dsh` CLI delegates installation to pnpm, so `pnpm` must be reachable on `PATH`.

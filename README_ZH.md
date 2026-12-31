@@ -17,6 +17,8 @@
 
 </div>
 
+> 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
 > **状态 —— v1.0 已交付。** v1.0 的五个包（A–E）全部完成。面板提供**四个视图**——群聊、Live Studio（实时研发办公室）、任务看板、战报复盘——并已上线行内验收、文件预览 / Git Diff 抽屉、透视叠层待审卡、可视化操作表单、超时催办、离开摘要、群聊删除入口，以及「本体入团 / 复制入团」两种拉人方式。后端：12 个 `devteam_*` 工具与 18 条面板路由；**85/85** 后端自测与 **40/40** 未鉴权 HTTP 冒烟探针在运行中的宿主上全部通过（2026-12-30）。详见 [v1.0 能力清单](#v10-能力清单)。
 
 ## 这是什么？
@@ -115,6 +117,9 @@
 ```sh
 # 把 "desktop" 换成要安装到的 DSH 档案
 dsh plugin --profile desktop add github:dunkplus/dsh-group-chat
+
+# DSH Web 档案
+dsh plugin --profile web add github:dunkplus/dsh-group-chat
 ```
 
 `dsh` CLI 把安装交给 pnpm 完成，所以 `PATH` 上必须有 `pnpm`。
