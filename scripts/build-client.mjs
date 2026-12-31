@@ -98,7 +98,7 @@ const body = moduleOrder.map((file) => readModule(file, assembled)).join('\n\n')
 const bundle = [
     '// 自动生成：请编辑 src/client/，再运行 npm run build:client。',
     'window.__ModuleLoader__.load({',
-    '    id: "@dunkplus/dsh-dev-team-chat",',
+    '    id: "dsh-group-chat",',
     '    factory: (require) => {',
     '        var module = { exports: {} };',
     '        var exports = module.exports;',

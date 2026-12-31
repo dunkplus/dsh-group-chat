@@ -1,4 +1,4 @@
-# Dev Team Chat
+# dsh-group-chat
 
 <div align="center">
 
@@ -6,7 +6,7 @@
 
 [简体中文](README_ZH.md) · [English](README.md)
 
-![Dev Team Chat —— DeepSeek Harness 中的群聊面板：角色花名册、KPI 指挥台与结构化汇报卡](assets/readme/hero.png)
+![dsh-group-chat —— DeepSeek Harness 中的群聊面板：角色花名册、KPI 指挥台与结构化汇报卡](assets/readme/hero.png)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)](LICENSE)
 [![DSH host: 0.4.0-rc.1](https://img.shields.io/badge/DSH%20host-0.4.0--rc.1-4C6EF5?style=flat-square)](compatibility.json)
@@ -21,7 +21,7 @@
 
 ## 这是什么？
 
-**Dev Team Chat** 是 **DeepSeek Harness（DSH）** 的插件：把任意 DSH 会话变成一支多角色开发团队的 **leader（队长）**，并给这支团队一块**群聊面板**作为工作台。
+**dsh-group-chat** 是 **DeepSeek Harness（DSH）** 的插件：把任意 DSH 会话变成一支多角色开发团队的 **leader（队长）**，并给这支团队一块**群聊面板**作为工作台。
 
 你始终只需要对 leader 说话。leader 把你的需求拆成任务书，派给合适的角色（前端、后端、测试、审计、文档……），验收成员交回来的结果，并在群聊里向你汇报。每个成员都是真实的 DSH 会话，带角色人设、各自的模型和各自的队列：派给忙碌成员的任务按先来先到（FIFO，first in first out）排队等待，当前汇报被验收通过后自动放行队首的下一单。成员之间也可以直接对话做执行层协调——`devteam_peer` 消息会以「互聊」气泡出现在同一条聊天流里；派单权仍然只属于 leader。
 
@@ -33,16 +33,16 @@
 | **状态** | `<workspace>/.dev-team/<teamId>/` —— `team.json` + `chat.jsonl`。 |
 | **宿主** | DeepSeek Harness 0.4.0-rc.1（已实测——见[兼容性](#兼容性)）。 |
 
-## 为什么选 Dev Team Chat？
+## 为什么选 dsh-group-chat？
 
-内置子智能体会把规划和执行混在同一段对话里，主智能体常常最后自己动手干活。Dev Team Chat 把两者分开：
+内置子智能体会把规划和执行混在同一段对话里，主智能体常常最后自己动手干活。dsh-group-chat 把两者分开：
 
 - **只领导、不动手的 leader。** 建群时 leader 会话的 `edit`、`write`、`apply_patch` 会被禁用——即**写锁**（write lock）。此后 leader 想改任何一个文件，唯一的途径就是写任务书并派单。写锁在团队解散时释放，或在 `team/delete` 把团队删除时释放（无论是否强删，均按与解散相同的规则）。
 - **看得见、聊得上的团队。** 派单、汇报、验收、直聊、公告、成员互聊，全部汇成右侧栏里一条连续的聊天流，而不是散落在各自的对话记录里。
 - **成员是会话，不是函数调用。** 每个成员都是可持续续聊的 DSH 会话，有角色人设、可按成员切换的模型和持久队列。你也可以把已打开的会话以**本体**拉进团队（不复制历史、不分叉），或以 **fork 副本**拉进团队（复制成独立的新成员会话）。
 - **成员之间协调，不必事事经过你。** 成员可以用 `devteam_peer` 直接找队友对齐接口字段、契约、错误码、数据格式、时序或测试数据（原生 `send_message` 也能到达队友，但只有 `devteam_peer` 会记入群聊日志）。不允许互派任务、改动验收结论——那些仍归 leader 和你。
 - **FIFO 排队，验收自动放行。** `devteam_dispatch` 一律入队。空闲成员立即开工；忙碌成员按顺序处理自己的队列；`accepted` 的验收会自动派发队首的下一单。
-- **设计上保持轻量。** 没有计划审批仪式、没有依赖 DAG（有向无环图）、没有强制质量门。任务书 → 汇报 → 通过或打回。想要完整带门的流水线，请用 [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams)——Dev Team Chat 是它的轻量、群聊优先的姊妹项目，并在 MIT 许可下复用了它的 Web 路由与存储原语。
+- **设计上保持轻量。** 没有计划审批仪式、没有依赖 DAG（有向无环图）、没有强制质量门。任务书 → 汇报 → 通过或打回。想要完整带门的流水线，请用 [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams)——dsh-group-chat 是它的轻量、群聊优先的姊妹项目，并在 MIT 许可下复用了它的 Web 路由与存储原语。
 
 ## 功能特性
 
@@ -90,9 +90,9 @@
 | **E · 战报复盘** | 已交付 | 回溯复盘视图与 Markdown 导出（`GET /export`）；音效/彩带庆祝效果，开关持久化并支持「减少动态效果」自动降级。 |
 | **拉入会话：本体或复制** | 已交付 | `devteam_pull` 与 `POST member/pull` 支持 `mode: 'join'`（默认）与 `'fork'`；面板弹窗两种都提供，默认本体。 |
 
-![Dev Team Chat v1.0 展示：Live Studio 实时工位、带接力流图的四泳道任务看板与战报复盘](assets/readme/showcase-views.png)
+![dsh-group-chat v1.0 展示：Live Studio 实时工位、带接力流图的四泳道任务看板与战报复盘](assets/readme/showcase-views.png)
 
-![Dev Team Chat v1.0 展示：待审汇报上的行内通过/打回验收、文件预览与 Git Diff 抽屉](assets/readme/showcase-review.png)
+![dsh-group-chat v1.0 展示：待审汇报上的行内通过/打回验收、文件预览与 Git Diff 抽屉](assets/readme/showcase-review.png)
 
 ## 已知边界
 
@@ -114,25 +114,25 @@
 
 ```sh
 # 把 "desktop" 换成要安装到的 DSH 档案
-dsh plugin --profile desktop add github:dunkplus/dsh-dev-team-chat
+dsh plugin --profile desktop add github:dunkplus/dsh-group-chat
 ```
 
 `dsh` CLI 把安装交给 pnpm 完成，所以 `PATH` 上必须有 `pnpm`。
 
-在 DSH Desktop 里也可以走 **设置 → 插件 → 添加插件**，填 `github:dunkplus/dsh-dev-team-chat`（或 `https://github.com/dunkplus/dsh-dev-team-chat`）。
+在 DSH Desktop 里也可以走 **设置 → 插件 → 添加插件**，填 `github:dunkplus/dsh-group-chat`（或 `https://github.com/dunkplus/dsh-group-chat`）。
 
-然后**重启 DSH**，并确认 **设置 → 插件** 里 **Dev Team Chat** 已启用。安装该 bundle（插件包）会自动登记它的 client 入口；面板页签在宿主启动时构建。
+然后**重启 DSH**，并确认 **设置 → 插件** 里 **dsh-group-chat** 已启用。安装该 bundle（插件包）会自动登记它的 client 入口；面板页签在宿主启动时构建。
 
 ### 从源码安装（开发用）
 
 ```sh
-git clone https://github.com/dunkplus/dsh-dev-team-chat.git
-cd dsh-dev-team-chat
+git clone https://github.com/dunkplus/dsh-group-chat.git
+cd dsh-group-chat
 node scripts/build-client.mjs        # 从 src/client/ 重建 lib/client.js
 node scripts/verify-backend.mjs      # 后端自测
 ```
 
-把这个目录加到 DSH 档案里（**设置 → 插件 → 添加插件** 填本地路径，或 `dsh plugin --profile desktop add ./dsh-dev-team-chat`），重启 DSH 并刷新页面。需要 Node.js `^22.19.0` 或 `>=24`（见 `engines` 声明）。
+把这个目录加到 DSH 档案里（**设置 → 插件 → 添加插件** 填本地路径，或 `dsh plugin --profile desktop add ./dsh-group-chat`），重启 DSH 并刷新页面。需要 Node.js `^22.19.0` 或 `>=24`（见 `engines` 声明）。
 
 ## 快速开始
 
@@ -260,7 +260,7 @@ node scripts/verify-backend.mjs      # 后端自测
 不需要。任意会话都能成为 leader，并保留它已有的上下文。在你正在干活的会话里说「建个群」（或直接描述你想要的团队）即可。
 
 **装好插件但看不到「群聊」页签。**
-确认 **设置 → 插件** 里 **Dev Team Chat** 已启用，重启 DSH（client bundle 在宿主启动时组装），再刷新页面。页签出现在右侧栏的页签条里；只有当当前会话是某团队的 leader 且右侧栏收起时，面板才会自动切到它。
+确认 **设置 → 插件** 里 **dsh-group-chat** 已启用，重启 DSH（client bundle 在宿主启动时组装），再刷新页面。页签出现在右侧栏的页签条里；只有当当前会话是某团队的 leader 且右侧栏收起时，面板才会自动切到它。
 
 **我改了 `lib/*.js`，怎么重载？**
 在插件管理器里把插件**关掉再打开**（一次真正的 off → on 翻转；对已启用的插件点启用是空操作）。改宿主侧代码不需要重启 DSH。leader 的写锁会在下一次 `devteam_*` 调用时懒挂——在那次调用之前，重载或重启后的 leader 会话处于短暂的无锁状态（见[已知边界](#已知边界)）。
@@ -287,7 +287,7 @@ client 代码在构建时被打包进 `lib/client.js`，由宿主在启动时加
 设计如此。所有面板路由只接受来自 DSH 页面的同源请求，不提供公开 HTTP API。
 
 **它和 `agent-teams` 有什么区别？**
-`@nanmicoder/dsh-agent-teams` 是完整的质量流水线：计划审批、依赖 DAG、review / repair 循环、集成门。Dev Team Chat 群聊优先、更轻：一个 leader、一份花名册、任务书、验收，再加上一块你工作于其中的群聊面板。它在 MIT 许可下复用了 agent-teams 的 Web 路由与存储原语。想要严格的编排流水线用 agent-teams；想要一间群聊室里的团队用 Dev Team Chat。两者可以并装。
+`@nanmicoder/dsh-agent-teams` 是完整的质量流水线：计划审批、依赖 DAG、review / repair 循环、集成门。dsh-group-chat 群聊优先、更轻：一个 leader、一份花名册、任务书、验收，再加上一块你工作于其中的群聊面板。它在 MIT 许可下复用了 agent-teams 的 Web 路由与存储原语。想要严格的编排流水线用 agent-teams；想要一间群聊室里的团队用 dsh-group-chat。两者可以并装。
 
 **我的数据在哪里？可以清理吗？**
 全部在 `<workspace>/.dev-team/<teamId>/`（`team.json`、`chat.jsonl`），外加 `~/.dsh/dev-team-chat/workspaces.json` 里的工作区注册表。解散团队可保留只读存档；用 `team/delete`（或直接删目录）可彻底移除。`stateDir`（默认 `.dev-team`）与 `maxMembers`（默认 `8`）可在插件配置里改。
@@ -375,6 +375,6 @@ node scripts/verify-http.mjs --with-backend # 先跑后端套件，再跑 HTTP �
 
 ## 致谢与许可
 
-[MIT](LICENSE) © 2026 the Dev Team Chat contributors.
+[MIT](LICENSE) © 2026 the dsh-group-chat contributors.
 
-Dev Team Chat 复用 [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams)（作者：程序员阿江 Relakkes，同为 MIT 许可）的基础原语：`lib/web-routes.js` 原样复用，`lib/storage.js` 改编自其 `lib/state.js` 的存储原语（原子写、锁、零字节隔离、Unicode 安全键）。原始版权声明与本项目声明一并保留在 [LICENSE](LICENSE) 中。
+dsh-group-chat 复用 [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams)（作者：程序员阿江 Relakkes，同为 MIT 许可）的基础原语：`lib/web-routes.js` 原样复用，`lib/storage.js` 改编自其 `lib/state.js` 的存储原语（原子写、锁、零字节隔离、Unicode 安全键）。原始版权声明与本项目声明一并保留在 [LICENSE](LICENSE) 中。

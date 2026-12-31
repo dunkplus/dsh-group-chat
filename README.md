@@ -1,4 +1,4 @@
-# Dev Team Chat
+# dsh-group-chat
 
 <div align="center">
 
@@ -6,7 +6,7 @@
 
 [English](README.md) · [简体中文](README_ZH.md)
 
-![Dev Team Chat — group chat panel in DeepSeek Harness: role roster, KPI command deck and structured report cards](assets/readme/hero.png)
+![dsh-group-chat — group chat panel in DeepSeek Harness: role roster, KPI command deck and structured report cards](assets/readme/hero.png)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)](LICENSE)
 [![DSH host: 0.4.0-rc.1](https://img.shields.io/badge/DSH%20host-0.4.0--rc.1-4C6EF5?style=flat-square)](compatibility.json)
@@ -21,7 +21,7 @@
 
 ## What is it?
 
-**Dev Team Chat** is a plugin for **DeepSeek Harness (DSH)**: it turns any DSH session into the **leader** of a multi-role development team and gives that team a **group-chat panel** as its workspace.
+**dsh-group-chat** is a plugin for **DeepSeek Harness (DSH)**: it turns any DSH session into the **leader** of a multi-role development team and gives that team a **group-chat panel** as its workspace.
 
 You always talk to the leader. The leader turns your request into task briefs, dispatches them to the right roles (frontend, backend, QA, auditor, docs writer, …), reviews what members report back, and reports to you in the group chat. Every member is a real DSH session with its own role persona, its own model and its own queue: tasks sent to a busy member wait in FIFO (first in, first out) order and the next queued task is released automatically when the current report is accepted. Members can also align directly with each other at the execution level — `devteam_peer` messages appear as 互聊 (peer chat) bubbles in the same stream; the right to assign work stays with the leader.
 
@@ -33,16 +33,16 @@ You always talk to the leader. The leader turns your request into task briefs, d
 | **State** | `<workspace>/.dev-team/<teamId>/` — `team.json` + `chat.jsonl`. |
 | **Host** | DeepSeek Harness 0.4.0-rc.1 (verified — see [Compatibility](#compatibility)). |
 
-## Why Dev Team Chat?
+## Why dsh-group-chat?
 
-Built-in sub-agents mix planning and execution in one conversation, and the main agent often ends up doing the work itself. Dev Team Chat separates the two:
+Built-in sub-agents mix planning and execution in one conversation, and the main agent often ends up doing the work itself. dsh-group-chat separates the two:
 
 - **A leader that leads and does not edit.** Creating a team disables the leader session's `edit`, `write` and `apply_patch` — the **write lock**. From then on the only way for the leader to change a file is to write a task brief and dispatch it. The lock is released when the team is dissolved, or when `team/delete` removes the team (forced or not, under the same release rules as dissolve).
 - **A team you can see and talk to.** Dispatches, reports, reviews, direct messages, leader announcements and member peer chat all land in one continuous stream in the right sidebar instead of being scattered across separate transcripts.
 - **Members are sessions, not function calls.** Each member is a durable DSH session with a role persona, a per-member switchable model and a persistent queue. You can also pull an already-open session into the team as itself (no history copy, no fork) or as a forked copy (an independent new session).
 - **Members coordinate without going through you every time.** Members use `devteam_peer` to align with teammates on interface fields, contracts, error codes, data formats, sequencing or test data (native `send_message` also reaches teammates, but only `devteam_peer` is recorded in the chat log). Re-assigning tasks or changing acceptance criteria is forbidden — that stays with the leader and you.
 - **FIFO queueing, automatic release on acceptance.** `devteam_dispatch` always queues. An idle member starts immediately; a busy member works through its queue in order; an `accepted` review releases the next task at the head of the queue.
-- **Lightweight by design.** No plan-approval ceremony, no dependency DAG (directed acyclic graph), no mandatory quality gates. Task brief → report → accept or send back. For a full gated pipeline use [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams) — Dev Team Chat is its lighter, chat-first sibling and reuses its web-route and storage primitives under MIT.
+- **Lightweight by design.** No plan-approval ceremony, no dependency DAG (directed acyclic graph), no mandatory quality gates. Task brief → report → accept or send back. For a full gated pipeline use [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams) — dsh-group-chat is its lighter, chat-first sibling and reuses its web-route and storage primitives under MIT.
 
 ## Features
 
@@ -90,9 +90,9 @@ Everything below is **delivered in v1.0**. Screenshots show the v1.0 build.
 | **E · War Report** | Delivered | Retrospective view with Markdown export (`GET /export`), plus sound/confetti celebrations with a persisted toggle and reduced-motion fallback. |
 | **Pull a session — join or fork** | Delivered | `devteam_pull` and `POST member/pull` accept `mode: 'join'` (default) or `'fork'`; the panel dialog offers both and defaults to join. |
 
-![Dev Team Chat v1.0 showcase: Live Studio workstations, four-swimlane Task Board with relay-flow graph, and War Report retrospective](assets/readme/showcase-views.png)
+![dsh-group-chat v1.0 showcase: Live Studio workstations, four-swimlane Task Board with relay-flow graph, and War Report retrospective](assets/readme/showcase-views.png)
 
-![Dev Team Chat v1.0 showcase: inline accept/send-back review on a pending report, file preview, and Git Diff drawer](assets/readme/showcase-review.png)
+![dsh-group-chat v1.0 showcase: inline accept/send-back review on a pending report, file preview, and Git Diff drawer](assets/readme/showcase-review.png)
 
 ## Known limitations
 
@@ -114,25 +114,25 @@ These are known boundaries of the v1.0 code — not features waiting to be deliv
 
 ```sh
 # Replace "desktop" with the DSH profile you want to install into
-dsh plugin --profile desktop add github:dunkplus/dsh-dev-team-chat
+dsh plugin --profile desktop add github:dunkplus/dsh-group-chat
 ```
 
 The `dsh` CLI delegates installation to pnpm, so `pnpm` must be reachable on `PATH`.
 
-In DSH Desktop you can do the same from **Settings → Plugins → Add plugin** and give it `github:dunkplus/dsh-dev-team-chat` (or `https://github.com/dunkplus/dsh-dev-team-chat`).
+In DSH Desktop you can do the same from **Settings → Plugins → Add plugin** and give it `github:dunkplus/dsh-group-chat` (or `https://github.com/dunkplus/dsh-group-chat`).
 
-Then **restart DSH** and make sure **Dev Team Chat** is enabled in **Settings → Plugins**. Installing the bundle adds its client entry automatically; the panel tab is built when the host starts.
+Then **restart DSH** and make sure **dsh-group-chat** is enabled in **Settings → Plugins**. Installing the bundle adds its client entry automatically; the panel tab is built when the host starts.
 
 ### From source (for development)
 
 ```sh
-git clone https://github.com/dunkplus/dsh-dev-team-chat.git
-cd dsh-dev-team-chat
+git clone https://github.com/dunkplus/dsh-group-chat.git
+cd dsh-group-chat
 node scripts/build-client.mjs        # rebuild lib/client.js from src/client/
 node scripts/verify-backend.mjs      # backend self-tests
 ```
 
-Add the folder to a DSH profile (**Settings → Plugins → Add plugin** with the local path, or `dsh plugin --profile desktop add ./dsh-dev-team-chat`), restart DSH and refresh the page. Requires Node.js `^22.19.0` or `>=24` (declared in `engines`).
+Add the folder to a DSH profile (**Settings → Plugins → Add plugin** with the local path, or `dsh plugin --profile desktop add ./dsh-group-chat`), restart DSH and refresh the page. Requires Node.js `^22.19.0` or `>=24` (declared in `engines`).
 
 ## Quick start
 
@@ -260,7 +260,7 @@ Four themes are built into the panel today. Switch from the panel toolbar — th
 No. Any session can become a leader, and it keeps its existing context. Say "建个群" (or describe the team you want) in the session you are already working in.
 
 **I installed the plugin but cannot see the 群聊 tab.**
-Make sure **Dev Team Chat** is enabled in Settings → Plugins, restart DSH (the client bundle is assembled when the host starts), then refresh the page. The tab appears in the right sidebar's tab strip; it switches to it automatically only when the current session leads a team and the right sidebar is collapsed.
+Make sure **dsh-group-chat** is enabled in Settings → Plugins, restart DSH (the client bundle is assembled when the host starts), then refresh the page. The tab appears in the right sidebar's tab strip; it switches to it automatically only when the current session leads a team and the right sidebar is collapsed.
 
 **I changed `lib/*.js`, how do I reload it?**
 Toggle the plugin **off and on** in the plugin manager (a real off → on flip; enabling an already-enabled plugin is a no-op). Changing host-side code does not need a DSH restart. The leader's write lock is re-attached lazily on the next `devteam_*` call — until that call the leader session is briefly unlocked after a reload or restart (see [Known limitations](#known-limitations)).
@@ -287,7 +287,7 @@ No. Teams, tasks and chat are on disk. The panel shows whether the leader is onl
 By design. Every panel route only accepts same-origin requests coming from the DSH page; there is no public HTTP API.
 
 **How is this different from `agent-teams`?**
-`@nanmicoder/dsh-agent-teams` is a full quality pipeline: plan approval, a dependency DAG, review / repair loops, integration gates. Dev Team Chat is chat-first and lighter: one leader, a roster, task briefs, acceptance, and a group chat you work in. It reuses agent-teams' web-route and storage primitives (MIT). Use agent-teams when you want a strict orchestrated pipeline; use Dev Team Chat when you want a team in a chat room. Both can be installed side by side.
+`@nanmicoder/dsh-agent-teams` is a full quality pipeline: plan approval, a dependency DAG, review / repair loops, integration gates. dsh-group-chat is chat-first and lighter: one leader, a roster, task briefs, acceptance, and a group chat you work in. It reuses agent-teams' web-route and storage primitives (MIT). Use agent-teams when you want a strict orchestrated pipeline; use dsh-group-chat when you want a team in a chat room. Both can be installed side by side.
 
 **Where is my data? Can I clean it up?**
 Everything is under `<workspace>/.dev-team/<teamId>/` (`team.json`, `chat.jsonl`), plus the workspace registry in `~/.dsh/dev-team-chat/workspaces.json`. Dissolve a team to keep it read-only, or delete it with `team/delete` (or by removing its directory) to remove it entirely. `stateDir` (default `.dev-team`) and `maxMembers` (default `8`) are configurable in the plugin's config.
@@ -375,6 +375,6 @@ node scripts/verify-http.mjs --with-backend  # run the backend suite first, then
 
 ## Credits & License
 
-[MIT](LICENSE) © 2026 the Dev Team Chat contributors.
+[MIT](LICENSE) © 2026 the dsh-group-chat contributors.
 
-Dev Team Chat ports its base primitives from [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams) by 程序员阿江 (Relakkes), also MIT: `lib/web-routes.js` is reused verbatim and `lib/storage.js` is adapted from its `lib/state.js` primitives (atomic writes, locks, zero-byte isolation, Unicode-safe keys). The original copyright notice is kept in [LICENSE](LICENSE) alongside this project's.
+dsh-group-chat ports its base primitives from [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams) by 程序员阿江 (Relakkes), also MIT: `lib/web-routes.js` is reused verbatim and `lib/storage.js` is adapted from its `lib/state.js` primitives (atomic writes, locks, zero-byte isolation, Unicode-safe keys). The original copyright notice is kept in [LICENSE](LICENSE) alongside this project's.

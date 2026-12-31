@@ -1,6 +1,6 @@
 // 集中定义群聊页签标识、接口路径和空模型目录。
 
-var TAB_ID = "@dunkplus/dsh-dev-team-chat/activity";
+var TAB_ID = "dsh-group-chat/activity";
 var TAB_KIND = "dev-team-chat";
 var STATE_URL = "/plugins/dev-team-chat/state";
 var CHAT_URL = "/plugins/dev-team-chat/chat";
