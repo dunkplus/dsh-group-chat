@@ -6,7 +6,7 @@
 
 [English](README.md) · [简体中文](README_ZH.md)
 
-![Dev Team Chat — group chat panel: roster, KPI command deck and structured report cards](assets/readme/hero.png)
+![Dev Team Chat — group chat panel in DeepSeek Harness: role roster, KPI command deck and structured report cards](assets/readme/hero.png)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)](LICENSE)
 [![DSH host: 0.4.0-rc.1](https://img.shields.io/badge/DSH%20host-0.4.0--rc.1-4C6EF5?style=flat-square)](compatibility.json)
@@ -79,7 +79,7 @@ Built-in sub-agents mix planning and execution in one conversation, and the main
 
 ## v1.0 capability map
 
-Everything below is **delivered in v1.0**. The three screenshot references are kept for the upcoming captures.
+Everything below is **delivered in v1.0**. Screenshots show the v1.0 build.
 
 | Capability | Status | What it brings |
 |---|---|---|
@@ -90,9 +90,9 @@ Everything below is **delivered in v1.0**. The three screenshot references are k
 | **E · War Report** | Delivered | Retrospective view with Markdown export (`GET /export`), plus sound/confetti celebrations with a persisted toggle and reduced-motion fallback. |
 | **Pull a session — join or fork** | Delivered | `devteam_pull` and `POST member/pull` accept `mode: 'join'` (default) or `'fork'`; the panel dialog offers both and defaults to join. |
 
-![v1.0 showcase: Live Studio, Task Board & Relay Flow, War Report](assets/readme/showcase-views.png)
+![Dev Team Chat v1.0 showcase: Live Studio workstations, four-swimlane Task Board with relay-flow graph, and War Report retrospective](assets/readme/showcase-views.png)
 
-![v1.0 showcase: inline review, file preview & Git Diff drawer](assets/readme/showcase-review.png)
+![Dev Team Chat v1.0 showcase: inline accept/send-back review on a pending report, file preview, and Git Diff drawer](assets/readme/showcase-review.png)
 
 ## Known limitations
 
@@ -357,8 +357,6 @@ roles/              nine role personas (Markdown) + roles/README.md
 leader-protocol.md  the leader protocol injected into sessions as a system-prompt section
 scripts/            build-client.mjs (zero-dependency bundler), verify-backend.mjs (backend self-tests),
                     verify-http.mjs (HTTP smoke probe for the 18 registered routes)
-docs/               design notes and test records (Chinese): 方案.md, 研读报告-AgentTeams.md,
-                    测试计划-20261230.md, 审计报告-20261230.md, 审计报告-20261230-第二轮.md, BACKLOG.md
 compatibility.json  verified host matrix
 ```
 
@@ -372,7 +370,7 @@ node scripts/verify-http.mjs --self-test   # validate the probe against a built-
 node scripts/verify-http.mjs --with-backend  # run the backend suite first, then the HTTP probe
 ```
 
-- **Backend self-tests.** `verify-backend.mjs` currently runs 85 checks, all passing (2026-12-30, v1.0 final; recorded in `docs/测试计划-20261230.md` v1.3). It includes member direct chat (`devteam_peer`), group deletion (`team/delete`), write-lock close-out cases, and section ⑰ — the second-round audit regressions: member denial of `subagent_fork`, cancel-interrupt of a renewed session, the canonical-id write-lock key, `/send` racing a concurrent delete, Windows reserved device names, and Unicode code-point counting for peer chat.
+- **Backend self-tests.** `verify-backend.mjs` currently runs 85 checks, all passing (2026-12-30, v1.0 final; run `node scripts/verify-backend.mjs` to reproduce). It includes member direct chat (`devteam_peer`), group deletion (`team/delete`), write-lock close-out cases, and section ⑰ — the second-round audit regressions: member denial of `subagent_fork`, cancel-interrupt of a renewed session, the canonical-id write-lock key, `/send` racing a concurrent delete, Windows reserved device names, and Unicode code-point counting for peer chat.
 - **HTTP smoke probe.** `verify-http.mjs` sends real requests to a running host and checks that all 18 `/plugins/dev-team-chat/*` routes reject unauthenticated callers (`401`, or `403` where the host answers that way), unknown paths return `404`, and invalid methods are refused. Exit codes: `0` all probes pass, `1` an assertion failed, `2` cannot connect / usage error. `--self-test` needs no host: against a built-in mock, the healthy scenario passes 40/40 probes, a single leaking probe fails with exit code `1`, and a silent host exits with code `2` (16/16 self-test assertions).
 
 ## Credits & License

@@ -6,7 +6,7 @@
 
 [简体中文](README_ZH.md) · [English](README.md)
 
-![Dev Team Chat —— 群聊面板：花名册、KPI 指挥台与结构化汇报卡](assets/readme/hero.png)
+![Dev Team Chat —— DeepSeek Harness 中的群聊面板：角色花名册、KPI 指挥台与结构化汇报卡](assets/readme/hero.png)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)](LICENSE)
 [![DSH host: 0.4.0-rc.1](https://img.shields.io/badge/DSH%20host-0.4.0--rc.1-4C6EF5?style=flat-square)](compatibility.json)
@@ -79,7 +79,7 @@
 
 ## v1.0 能力清单
 
-以下能力均已在 **v1.0 交付**。三张截图的引用位置保留，截图文件待补。
+以下能力均已在 **v1.0 交付**。截图取自 v1.0 构建。
 
 | 能力 | 状态 | 带来什么 |
 |---|---|---|
@@ -90,9 +90,9 @@
 | **E · 战报复盘** | 已交付 | 回溯复盘视图与 Markdown 导出（`GET /export`）；音效/彩带庆祝效果，开关持久化并支持「减少动态效果」自动降级。 |
 | **拉入会话：本体或复制** | 已交付 | `devteam_pull` 与 `POST member/pull` 支持 `mode: 'join'`（默认）与 `'fork'`；面板弹窗两种都提供，默认本体。 |
 
-![v1.0 展示：Live Studio、任务看板与接力流、战报复盘](assets/readme/showcase-views.png)
+![Dev Team Chat v1.0 展示：Live Studio 实时工位、带接力流图的四泳道任务看板与战报复盘](assets/readme/showcase-views.png)
 
-![v1.0 展示：行内验收、文件预览与 Git Diff 抽屉](assets/readme/showcase-review.png)
+![Dev Team Chat v1.0 展示：待审汇报上的行内通过/打回验收、文件预览与 Git Diff 抽屉](assets/readme/showcase-review.png)
 
 ## 已知边界
 
@@ -357,8 +357,6 @@ roles/              九个角色人设（Markdown）+ roles/README.md
 leader-protocol.md  以系统提示词段落注入会话的 leader 协议
 scripts/            build-client.mjs（零依赖打包器）、verify-backend.mjs（后端自测）、
                     verify-http.mjs（针对 18 条已注册路由的 HTTP 冒烟探针）
-docs/               设计说明与测试记录（中文）：方案.md、研读报告-AgentTeams.md、
-                    测试计划-20261230.md、审计报告-20261230.md、审计报告-20261230-第二轮.md、BACKLOG.md
 compatibility.json  已实测宿主矩阵
 ```
 
@@ -372,7 +370,7 @@ node scripts/verify-http.mjs --self-test    # 用内置 mock 校验探针本身�
 node scripts/verify-http.mjs --with-backend # 先跑后端套件，再跑 HTTP 探针
 ```
 
-- **后端自测。** `verify-backend.mjs` 当前 85 项全部通过（2026-12-30，v1.0 终稿；记录于 `docs/测试计划-20261230.md` v1.3）。其中包含成员直聊（`devteam_peer`）、群聊删除（`team/delete`）、写锁收尾用例，以及 ⑰ 段——第二轮审计修复回归：成员禁 `subagent_fork`、续命会话的撤单中断、写锁按规范 id（canonical id）归一、`/send` 与并发删除竞争、Windows 保留设备名、互聊的 Unicode 码点计数。
+- **后端自测。** `verify-backend.mjs` 当前 85 项全部通过（2026-12-30，v1.0 终稿；运行 `node scripts/verify-backend.mjs` 可复现）。其中包含成员直聊（`devteam_peer`）、群聊删除（`team/delete`）、写锁收尾用例，以及 ⑰ 段——第二轮审计修复回归：成员禁 `subagent_fork`、续命会话的撤单中断、写锁按规范 id（canonical id）归一、`/send` 与并发删除竞争、Windows 保留设备名、互聊的 Unicode 码点计数。
 - **HTTP 冒烟探针。** `verify-http.mjs` 向运行中的宿主发真实请求，核对 18 条 `/plugins/dev-team-chat/*` 路由是否拒绝未鉴权调用（`401`，宿主返回 `403` 时也计通过）、未知路径返回 `404`、非法方法被拒绝。退出码：`0` 全部探针通过，`1` 有断言失败，`2` 无法连接 / 用法错误。`--self-test` 不需要宿主：对内置 mock，healthy 场景 40/40 探针通过，单个泄漏探针失败并以退出码 `1` 结束，静默宿主则以退出码 `2` 结束（自检断言 16/16）。
 
 ## 致谢与许可
