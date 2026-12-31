@@ -1,0 +1,7 @@
+{
+  "plugin.name": "Dev Team Chat",
+  "plugin.description": "Group-chat style dev team: a leader takes your instructions, dispatches, and accepts work",
+  "panel.roster": "Members",
+  "panel.chat": "Chat",
+  "state.empty": "No team yet — say \"create a team\" in any session"
+}

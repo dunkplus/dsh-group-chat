@@ -1,0 +1,10 @@
+# dev-team-chat bundle patch：把插件挂进档案 composition。
+# 包0 仅挂载 host 行（探活路由）；leader 工具集（包2）与 client 槽位（包3/4）
+# 随后续包加入。状态根目录：<session workspace>/<stateDir>/<teamId>/。
+- insert:
+    - id: dev-team-chat
+      # Node-resolvable package name — must stay in sync with package.json `name`.
+      # Quoted because `@` is a reserved indicator in YAML and cannot open a plain scalar.
+      name: '@dunkplus/dsh-dev-team-chat'
+      config:
+        stateDir: .dev-team

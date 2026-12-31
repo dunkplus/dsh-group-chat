@@ -1,0 +1,12 @@
+﻿node_modules/
+.dev-team/
+*.bak-*
+_交接_*.md
+_收拢_*.md
+变更.md
+docs/方案.md
+docs/研读报告-AgentTeams.md
+docs/审计报告-*.md
+docs/测试计划-*.md
+docs/BACKLOG.md
+assets/readme/_raw/

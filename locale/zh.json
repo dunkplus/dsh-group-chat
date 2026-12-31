@@ -1,0 +1,7 @@
+{
+  "plugin.name": "开发群聊",
+  "plugin.description": "群聊式多角色开发团队：leader 接收指令、分派与验收，成员各自开工",
+  "panel.roster": "成员名单",
+  "panel.chat": "群聊",
+  "state.empty": "还没有群聊，在会话里说「建个群」即可创建"
+}
