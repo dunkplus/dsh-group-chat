@@ -378,3 +378,17 @@ node scripts/verify-http.mjs --with-backend  # run the backend suite first, then
 [MIT](LICENSE) © 2026 the dsh-group-chat contributors.
 
 dsh-group-chat ports its base primitives from [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams) by 程序员阿江 (Relakkes), also MIT: `lib/web-routes.js` is reused verbatim and `lib/storage.js` is adapted from its `lib/state.js` primitives (atomic writes, locks, zero-byte isolation, Unicode-safe keys). The original copyright notice is kept in [LICENSE](LICENSE) alongside this project's.
+
+---
+
+## Community & Support
+
+- **Say hi on WeChat** — scan to add me. Happy to talk about DSH, multi-agent collaboration, or anything AI engineering.
+- **Found it useful? Buy me a coffee** — if this plugin helps you, consider a tip via WeChat Pay. Your support keeps the project maintained and improving.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><b>WeChat friend · Say hi</b><br><img src="assets/readme/wechat-friend.jpg" width="260" alt="Author's WeChat friend QR code"></td>
+    <td align="center" width="50%"><b>WeChat Pay · Support</b><br><img src="assets/readme/wechat-pay.jpg" width="260" alt="WeChat Pay QR code"></td>
+  </tr>
+</table>

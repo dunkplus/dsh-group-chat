@@ -378,3 +378,17 @@ node scripts/verify-http.mjs --with-backend # 先跑后端套件，再跑 HTTP �
 [MIT](LICENSE) © 2026 the dsh-group-chat contributors.
 
 dsh-group-chat 复用 [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams)（作者：程序员阿江 Relakkes，同为 MIT 许可）的基础原语：`lib/web-routes.js` 原样复用，`lib/storage.js` 改编自其 `lib/state.js` 的存储原语（原子写、锁、零字节隔离、Unicode 安全键）。原始版权声明与本项目声明一并保留在 [LICENSE](LICENSE) 中。
+
+---
+
+## 交流与支持
+
+- **加个微信，交个朋友** —— 欢迎扫码加我好友，聊聊 DSH、多智能体协作，或者任何 AI 工程话题。
+- **觉得有用，请我喝杯咖啡** —— 如果这个插件帮到了你，欢迎扫码赞赏支持。你的支持是我持续维护与迭代的动力。
+
+<table>
+  <tr>
+    <td align="center" width="50%"><b>微信好友 · 交流</b><br><img src="assets/readme/wechat-friend.jpg" width="260" alt="微信好友二维码"></td>
+    <td align="center" width="50%"><b>微信赞赏 · 支持</b><br><img src="assets/readme/wechat-pay.jpg" width="260" alt="微信赞赏码"></td>
+  </tr>
+</table>
