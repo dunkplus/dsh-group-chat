@@ -1,6 +1,6 @@
 {
   "name": "dsh-group-chat",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "dsh-group-chat for DeepSeek Harness: 群聊式多角色开发团队插件（leader=任意现有会话，成员=continuable 子会话，社交群聊视图：花名册/成员详情/派单汇报气泡/每成员模型切换）。",
   "repository": {
     "type": "git",
