@@ -42,7 +42,7 @@
 - **成员是会话，不是函数调用。** 每个成员都是可持续续聊的 DSH 会话，有角色人设、可按成员切换的模型和持久队列。你也可以把已打开的会话以**本体**拉进团队（不复制历史、不分叉），或以 **fork 副本**拉进团队（复制成独立的新成员会话）。
 - **成员之间协调，不必事事经过你。** 成员可以用 `devteam_peer` 直接找队友对齐接口字段、契约、错误码、数据格式、时序或测试数据（原生 `send_message` 也能到达队友，但只有 `devteam_peer` 会记入群聊日志）。不允许互派任务、改动验收结论——那些仍归 leader 和你。
 - **FIFO 排队，验收自动放行。** `devteam_dispatch` 一律入队。空闲成员立即开工；忙碌成员按顺序处理自己的队列；`accepted` 的验收会自动派发队首的下一单。
-- **设计上保持轻量。** 没有计划审批仪式、没有依赖 DAG（有向无环图）、没有强制质量门。任务书 → 汇报 → 通过或打回。想要完整带门的流水线，请用 [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams)——dsh-group-chat 是它的轻量、群聊优先的姊妹项目，并在 MIT 许可下复用了它的 Web 路由与存储原语。
+- **设计上保持轻量。** 没有计划审批仪式、没有依赖 DAG（有向无环图）、没有强制质量门。任务书 → 汇报 → 通过或打回。
 
 ## 功能特性
 
@@ -251,7 +251,7 @@ node scripts/verify-backend.mjs      # 后端自测
 
 - **已实测宿主：** Windows 上的 DeepSeek Harness **0.4.0-rc.1**（DSH Desktop / Web GUI）。机器可读的声明在 [`compatibility.json`](compatibility.json)：`recommendedHost` 与 `supportedHosts` 里唯一的条目都是 `0.4.0-rc.1`。
 - **仅声明、未认证：** 包清单声明了 `dsh >= 0.3.0-rc.1` 与 Node `^22.19.0 || >=24`。更早的宿主版本没有针对 v1.0 验证过——在被列入 `compatibility.json` 之前一律视为不支持。
-- **侧栏集成：** 装了 `dsh-better-sidebar` 时面板通过它注册页签，否则用 DSH 原生右侧栏页签。其它插件（包括 `@nanmicoder/dsh-agent-teams`）可与之并存。
+- **侧栏集成：** 装了 `dsh-better-sidebar` 时面板通过它注册页签，否则用 DSH 原生右侧栏页签。其它插件可与之并存。
 - **平台：** 仅在 Windows 上实测。代码是纯 Node ESM（ES 模块）、没有平台相关依赖，但 macOS / Linux 未测试。
 
 ## 常见问题（FAQ）
@@ -285,9 +285,6 @@ client 代码在构建时被打包进 `lib/client.js`，由宿主在启动时加
 
 **为什么 `curl http://127.0.0.1:<port>/plugins/dev-team-chat/state` 返回 401？**
 设计如此。所有面板路由只接受来自 DSH 页面的同源请求，不提供公开 HTTP API。
-
-**它和 `agent-teams` 有什么区别？**
-`@nanmicoder/dsh-agent-teams` 是完整的质量流水线：计划审批、依赖 DAG、review / repair 循环、集成门。dsh-group-chat 群聊优先、更轻：一个 leader、一份花名册、任务书、验收，再加上一块你工作于其中的群聊面板。它在 MIT 许可下复用了 agent-teams 的 Web 路由与存储原语。想要严格的编排流水线用 agent-teams；想要一间群聊室里的团队用 dsh-group-chat。两者可以并装。
 
 **我的数据在哪里？可以清理吗？**
 全部在 `<workspace>/.dev-team/<teamId>/`（`team.json`、`chat.jsonl`），外加 `~/.dsh/dev-team-chat/workspaces.json` 里的工作区注册表。解散团队可保留只读存档；用 `team/delete`（或直接删目录）可彻底移除。`stateDir`（默认 `.dev-team`）与 `maxMembers`（默认 `8`）可在插件配置里改。
@@ -373,11 +370,11 @@ node scripts/verify-http.mjs --with-backend # 先跑后端套件，再跑 HTTP �
 - **后端自测。** `verify-backend.mjs` 当前 85 项全部通过（2026-12-30，v1.0 终稿；运行 `node scripts/verify-backend.mjs` 可复现）。其中包含成员直聊（`devteam_peer`）、群聊删除（`team/delete`）、写锁收尾用例，以及 ⑰ 段——第二轮审计修复回归：成员禁 `subagent_fork`、续命会话的撤单中断、写锁按规范 id（canonical id）归一、`/send` 与并发删除竞争、Windows 保留设备名、互聊的 Unicode 码点计数。
 - **HTTP 冒烟探针。** `verify-http.mjs` 向运行中的宿主发真实请求，核对 18 条 `/plugins/dev-team-chat/*` 路由是否拒绝未鉴权调用（`401`，宿主返回 `403` 时也计通过）、未知路径返回 `404`、非法方法被拒绝。退出码：`0` 全部探针通过，`1` 有断言失败，`2` 无法连接 / 用法错误。`--self-test` 不需要宿主：对内置 mock，healthy 场景 40/40 探针通过，单个泄漏探针失败并以退出码 `1` 结束，静默宿主则以退出码 `2` 结束（自检断言 16/16）。
 
-## 致谢与许可
+## 作者与许可
 
 [MIT](LICENSE) © 2026 the dsh-group-chat contributors.
 
-dsh-group-chat 复用 [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams)（作者：程序员阿江 Relakkes，同为 MIT 许可）的基础原语：`lib/web-routes.js` 原样复用，`lib/storage.js` 改编自其 `lib/state.js` 的存储原语（原子写、锁、零字节隔离、Unicode 安全键）。原始版权声明与本项目声明一并保留在 [LICENSE](LICENSE) 中。
+dsh-group-chat 由 dunkplus 开发并维护，以 [MIT](LICENSE) 许可发布。
 
 ---
 

@@ -42,7 +42,7 @@ Built-in sub-agents mix planning and execution in one conversation, and the main
 - **Members are sessions, not function calls.** Each member is a durable DSH session with a role persona, a per-member switchable model and a persistent queue. You can also pull an already-open session into the team as itself (no history copy, no fork) or as a forked copy (an independent new session).
 - **Members coordinate without going through you every time.** Members use `devteam_peer` to align with teammates on interface fields, contracts, error codes, data formats, sequencing or test data (native `send_message` also reaches teammates, but only `devteam_peer` is recorded in the chat log). Re-assigning tasks or changing acceptance criteria is forbidden — that stays with the leader and you.
 - **FIFO queueing, automatic release on acceptance.** `devteam_dispatch` always queues. An idle member starts immediately; a busy member works through its queue in order; an `accepted` review releases the next task at the head of the queue.
-- **Lightweight by design.** No plan-approval ceremony, no dependency DAG (directed acyclic graph), no mandatory quality gates. Task brief → report → accept or send back. For a full gated pipeline use [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams) — dsh-group-chat is its lighter, chat-first sibling and reuses its web-route and storage primitives under MIT.
+- **Lightweight by design.** No plan-approval ceremony, no dependency DAG (directed acyclic graph), no mandatory quality gates. Task brief → report → accept or send back.
 
 ## Features
 
@@ -251,7 +251,7 @@ Four themes are built into the panel today. Switch from the panel toolbar — th
 
 - **Verified host:** DeepSeek Harness **0.4.0-rc.1** on Windows (DSH Desktop / Web GUI). The machine-readable statement is [`compatibility.json`](compatibility.json): `recommendedHost` and the only entry in `supportedHosts` are `0.4.0-rc.1`.
 - **Declared, not qualified:** the package manifest declares `dsh >= 0.3.0-rc.1` and Node `^22.19.0 || >=24`. Earlier host versions have not been verified against v1.0 — treat them as unsupported until listed in `compatibility.json`.
-- **Sidebar integration:** the panel registers through `dsh-better-sidebar` when that plugin is present, and through DSH's native right sidebar otherwise. Other plugins (including `@nanmicoder/dsh-agent-teams`) can be installed alongside it.
+- **Sidebar integration:** the panel registers through `dsh-better-sidebar` when that plugin is present, and through DSH's native right sidebar otherwise. Other plugins can be installed alongside it.
 - **Platforms:** verified on Windows only. The code is plain Node ESM with no platform-specific dependencies, but macOS / Linux have not been tested.
 
 ## FAQ
@@ -285,9 +285,6 @@ No. Teams, tasks and chat are on disk. The panel shows whether the leader is onl
 
 **Why did `curl http://127.0.0.1:<port>/plugins/dev-team-chat/state` return 401?**
 By design. Every panel route only accepts same-origin requests coming from the DSH page; there is no public HTTP API.
-
-**How is this different from `agent-teams`?**
-`@nanmicoder/dsh-agent-teams` is a full quality pipeline: plan approval, a dependency DAG, review / repair loops, integration gates. dsh-group-chat is chat-first and lighter: one leader, a roster, task briefs, acceptance, and a group chat you work in. It reuses agent-teams' web-route and storage primitives (MIT). Use agent-teams when you want a strict orchestrated pipeline; use dsh-group-chat when you want a team in a chat room. Both can be installed side by side.
 
 **Where is my data? Can I clean it up?**
 Everything is under `<workspace>/.dev-team/<teamId>/` (`team.json`, `chat.jsonl`), plus the workspace registry in `~/.dsh/dev-team-chat/workspaces.json`. Dissolve a team to keep it read-only, or delete it with `team/delete` (or by removing its directory) to remove it entirely. `stateDir` (default `.dev-team`) and `maxMembers` (default `8`) are configurable in the plugin's config.
@@ -373,11 +370,11 @@ node scripts/verify-http.mjs --with-backend  # run the backend suite first, then
 - **Backend self-tests.** `verify-backend.mjs` currently runs 85 checks, all passing (2026-12-30, v1.0 final; run `node scripts/verify-backend.mjs` to reproduce). It includes member direct chat (`devteam_peer`), group deletion (`team/delete`), write-lock close-out cases, and section ⑰ — the second-round audit regressions: member denial of `subagent_fork`, cancel-interrupt of a renewed session, the canonical-id write-lock key, `/send` racing a concurrent delete, Windows reserved device names, and Unicode code-point counting for peer chat.
 - **HTTP smoke probe.** `verify-http.mjs` sends real requests to a running host and checks that all 18 `/plugins/dev-team-chat/*` routes reject unauthenticated callers (`401`, or `403` where the host answers that way), unknown paths return `404`, and invalid methods are refused. Exit codes: `0` all probes pass, `1` an assertion failed, `2` cannot connect / usage error. `--self-test` needs no host: against a built-in mock, the healthy scenario passes 40/40 probes, a single leaking probe fails with exit code `1`, and a silent host exits with code `2` (16/16 self-test assertions).
 
-## Credits & License
+## Author & License
 
 [MIT](LICENSE) © 2026 the dsh-group-chat contributors.
 
-dsh-group-chat ports its base primitives from [`@nanmicoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams) by 程序员阿江 (Relakkes), also MIT: `lib/web-routes.js` is reused verbatim and `lib/storage.js` is adapted from its `lib/state.js` primitives (atomic writes, locks, zero-byte isolation, Unicode-safe keys). The original copyright notice is kept in [LICENSE](LICENSE) alongside this project's.
+dsh-group-chat is developed and maintained by dunkplus under the [MIT](LICENSE) license.
 
 ---
 
