@@ -79,7 +79,7 @@ Built-in sub-agents mix planning and execution in one conversation, and the main
 
 ## v1.0 capability map
 
-Everything below is **delivered in v1.0**. Screenshots show the v1.0 build.
+Everything below is **delivered in v1.0**. All three screenshots are **1:1 native-pixel crops of the plugin panel only** — click to zoom for details.
 
 | Capability | Status | What it brings |
 |---|---|---|
@@ -90,9 +90,9 @@ Everything below is **delivered in v1.0**. Screenshots show the v1.0 build.
 | **E · War Report** | Delivered | Retrospective view with Markdown export (`GET /export`), plus sound/confetti celebrations with a persisted toggle and reduced-motion fallback. |
 | **Pull a session — join or fork** | Delivered | `devteam_pull` and `POST member/pull` accept `mode: 'join'` (default) or `'fork'`; the panel dialog offers both and defaults to join. |
 
-![dsh-group-chat v1.0 showcase: Live Studio workstations, four-swimlane Task Board with relay-flow graph, and War Report retrospective](assets/readme/showcase-views.png)
+![dsh-group-chat v1.0 showcase, three panels side by side: Live Studio workstations, four-swimlane Task Board with relay-flow graph, and War Report retrospective](assets/readme/showcase-views.png)
 
-![dsh-group-chat v1.0 showcase: inline accept/send-back review on a pending report, file preview, and Git Diff drawer](assets/readme/showcase-review.png)
+![dsh-group-chat v1.0 showcase: inline accept/send-back review on a pending report and the changed-file preview drawer](assets/readme/showcase-review.png)
 
 ## Known limitations
 

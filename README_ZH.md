@@ -79,7 +79,7 @@
 
 ## v1.0 能力清单
 
-以下能力均已在 **v1.0 交付**。截图取自 v1.0 构建。
+以下能力均已在 **v1.0 交付**。三张截图均为**插件面板局部 · 原生像素 1:1 截图**（点击可放大查看细节）。
 
 | 能力 | 状态 | 带来什么 |
 |---|---|---|
@@ -90,9 +90,9 @@
 | **E · 战报复盘** | 已交付 | 回溯复盘视图与 Markdown 导出（`GET /export`）；音效/彩带庆祝效果，开关持久化并支持「减少动态效果」自动降级。 |
 | **拉入会话：本体或复制** | 已交付 | `devteam_pull` 与 `POST member/pull` 支持 `mode: 'join'`（默认）与 `'fork'`；面板弹窗两种都提供，默认本体。 |
 
-![dsh-group-chat v1.0 展示：Live Studio 实时工位、带接力流图的四泳道任务看板与战报复盘](assets/readme/showcase-views.png)
+![dsh-group-chat v1.0 展示（三视图并排）：Live Studio 实时工位、带接力流图的四泳道任务看板与战报复盘](assets/readme/showcase-views.png)
 
-![dsh-group-chat v1.0 展示：待审汇报上的行内通过/打回验收、文件预览与 Git Diff 抽屉](assets/readme/showcase-review.png)
+![dsh-group-chat v1.0 展示：待审汇报上的行内通过/打回验收与改动文件预览抽屉](assets/readme/showcase-review.png)
 
 ## 已知边界
 
