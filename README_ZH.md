@@ -372,7 +372,7 @@ node scripts/verify-http.mjs --with-backend # 先跑后端套件，再跑 HTTP �
 
 ## 作者与许可
 
-[MIT](LICENSE) © 2026 the dsh-group-chat contributors.
+[MIT](LICENSE) © 2026 dunkplus.
 
 dsh-group-chat 由 dunkplus 开发并维护，以 [MIT](LICENSE) 许可发布。
 

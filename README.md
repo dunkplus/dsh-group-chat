@@ -372,7 +372,7 @@ node scripts/verify-http.mjs --with-backend  # run the backend suite first, then
 
 ## Author & License
 
-[MIT](LICENSE) © 2026 the dsh-group-chat contributors.
+[MIT](LICENSE) © 2026 dunkplus.
 
 dsh-group-chat is developed and maintained by dunkplus under the [MIT](LICENSE) license.
 
